@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Cabaran Kata Adjektif</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;font-family:'Baloo 2',Arial,sans-serif;background:#8fd3ff}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+.scr{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;padding:10px;overflow:auto;gap:8px}
+.scr.on{display:flex}
+.panel{background:rgba(255,255,255,.95);border-radius:22px;padding:14px;width:100%;max-width:650px;box-shadow:0 8px 24px rgba(0,0,0,.25);color:#2d3436;font-size:clamp(16px,3.8vw,20px)}
+h1{margin:0;text-align:center;font-size:clamp(34px,9vw,64px);line-height:1;color:#fff;-webkit-text-stroke:2px #d63031;text-shadow:0 5px 0 #e17055,0 9px 14px rgba(0,0,0,.3)}
+h1 small{display:block;font-size:.38em;-webkit-text-stroke:0;text-shadow:0 2px 4px rgba(0,0,0,.5)}
+h2{margin:0 0 8px;text-align:center}
+.b{font:inherit;font-weight:800;font-size:clamp(16px,4vw,22px);padding:9px 16px;border:0;border-radius:18px;color:#fff;background:#ff7043;box-shadow:0 5px 0 rgba(0,0,0,.25);cursor:pointer;transition:transform .1s}
+.b:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:100%}
+input,select{font:inherit;font-size:18px;padding:8px 12px;border-radius:14px;border:2px solid #dfe6e9;width:100%;max-width:300px;background:#fff}
+input:focus,select:focus{outline:none;border-color:#0984e3}
+#home{justify-content:space-between}
+#hud{pointer-events:none;justify-content:flex-start;overflow:hidden}
+#hud button{pointer-events:auto}
+#top{display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%;max-width:780px;background:rgba(0,0,0,.65);color:#fff;border-radius:14px;padding:4px 12px;font-size:clamp(13px,3vw,17px);font-weight:700}
+#qb{background:rgba(255,255,255,.96);border-radius:16px;padding:8px 14px;width:100%;max-width:780px;text-align:center;font-size:clamp(17px,4.2vw,25px);font-weight:700;color:#2d3436;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+#hint{background:rgba(0,0,0,.55);color:#fff;border-radius:12px;padding:2px 12px;font-size:clamp(12px,3vw,15px)}
+#comboBadge{background:#f1c40f;color:#2d3436;padding:1px 8px;border-radius:10px;font-weight:800;display:none}
+#sp{flex:1}
+#ctl{display:flex;gap:18px;margin-bottom:4px}
+.rb{width:60px;height:60px;border-radius:50%;border:0;font-size:26px;background:rgba(255,255,255,.9);box-shadow:0 4px 0 rgba(0,0,0,.25);cursor:pointer}
+.rb:active{transform:translateY(2px)}
+#ans{display:flex;gap:8px;width:100%;max-width:780px}
+#ans.hide{display:none}#ans.off{opacity:.5;pointer-events:none}
+.ab{flex:1;min-height:64px;border:0;border-radius:16px;color:#fff;font:inherit;font-weight:800;font-size:clamp(15px,3.7vw,21px);box-shadow:0 5px 0 rgba(0,0,0,.3);padding:4px;cursor:pointer}
+.ab b{font-size:1.25em}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:20;padding:12px}
+.ov.on{display:flex}
+.card{background:#fff;border-radius:24px;padding:18px;max-width:520px;width:100%;text-align:center;font-size:clamp(16px,4vw,20px);max-height:95vh;overflow:auto;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.card h2{font-size:clamp(22px,6vw,32px)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid #ddd;padding:5px 6px;text-align:left}th{background:#ffeaa7;position:sticky;top:0}
+.lv{display:block;width:100%;margin:6px 0;text-align:left}
+.nc{background:#fff8e1;border-radius:14px;padding:8px 12px;margin:8px 0;border-left:8px solid #fdcb6e}
+.sel{outline:4px solid #2d3436;transform:scale(1.05)}
+@media(max-height:480px){.ab{min-height:46px;font-size:15px}.rb{width:46px;height:46px;font-size:20px}#qb{font-size:15px;padding:4px 10px}h1{font-size:30px}}
+</style></head><body>
+<canvas id="c"></canvas>
+
+<div id="home" class="scr on">
+ <h1>CABARAN<br>KATA ADJEKTIF<small>🏃 Larian 3 Lorong • 9 Jenis Adjektif 🪙</small></h1>
+ <div class="row" style="flex-direction:column;align-items:center;background:rgba(255,255,255,.25);backdrop-filter:blur(4px);padding:14px;border-radius:24px;max-width:460px">
+  <input id="nm" placeholder="Nama Penuh Pemain" maxlength="35" style="border-color:#fff">
+  <input id="kl" placeholder="Kelas (cth: 4 Bestari)" maxlength="20" style="border-color:#fff">
+  <div class="row" style="margin-top:4px"><button class="b" id="bPlay" style="background:#27ae60;font-size:25px;width:100%;max-width:300px">▶ Mula Bermain</button></div>
+  <div class="row" style="margin-top:4px">
+   <button class="b" id="bNote" style="background:#f39c12">📒 Nota (9 Jenis)</button>
+   <button class="b" id="bLb" style="background:#8e44ad">🏆 Carta Juara</button>
+   <button class="b" id="bTch" style="background:#2980b9">👩‍🏫 Guru</button>
+   <button class="b" id="bMus" style="background:#16a085">🔊 Muzik</button>
+   <button class="b" id="bHow" style="background:#e84393">❓ Bantuan</button>
+  </div>
+ </div>
+</div>
+
+<div id="notes" class="scr"><div class="panel"><h2>📒 Nota Bergambar (9 Jenis Kata Adjektif)</h2><div id="nl"></div>
+ <div class="row"><button class="b" id="bMini" style="background:#27ae60">📝 Kuiz Mini (8 soalan)</button><button class="b bk">⬅ Menu</button></div></div></div>
+
+<div id="mini" class="scr"><div class="panel"><h2>📝 Kuiz Mini Pantas</h2><div id="mq" style="font-weight:700;text-align:center"></div><div id="mo" class="row" style="flex-direction:column;margin:8px 0"></div><div id="mx" style="text-align:center;font-weight:700"></div>
+ <div class="row"><button class="b bk" data-to="notes">⬅ Kembali ke Nota</button></div></div></div>
+
+<div id="pick" class="scr" style="justify-content:flex-end"><div class="panel"><h2>Pilih Avatar &amp; Peringkat</h2>
+ <div class="row" style="margin-bottom:8px">
+  <button class="b av sel" data-a="L" style="background:#2e86de">👦 Lelaki Bertopi</button>
+  <button class="b av" data-a="P" style="background:#e84393">🧕 Perempuan Bertudung</button>
+ </div>
+ <div id="lvl"></div>
+ <div class="row" style="margin-top:8px"><button class="b bk">⬅ Menu Utama</button></div></div></div>
+
+<div id="info" class="scr"><div class="panel"><h2 id="it"></h2><div id="ib"></div><div class="row" style="margin-top:10px"><button class="b bk">⬅ Menu</button></div></div></div>
+
+<div id="tch" class="scr"><div class="panel"><h2>👩‍🏫 Paparan Analisis Guru</h2>
+ <div id="pinrow" class="row"><input id="pin" type="password" placeholder="Masukkan PIN Guru" style="max-width:190px"><button class="b" id="bPin" style="background:#2980b9">Buka Rekod</button></div>
+ <div id="tm" style="text-align:center;margin:6px 0;font-weight:700"></div>
+ <div class="row" style="margin-bottom:6px">
+  <select id="tf" style="max-width:160px"><option value="">Semua kelas</option></select>
+  <select id="tlv" style="max-width:160px"><option value="">Semua peringkat</option><option value="1">Peringkat 1</option><option value="2">Peringkat 2</option><option value="3">Peringkat 3</option><option value="4">Peringkat 4</option></select>
+  <input id="tsrch" placeholder="Cari nama murid..." style="max-width:180px">
+  <button class="b" id="bCsv" style="background:#27ae60">📋 Salin CSV</button>
+ </div>
+ <div id="tavg" style="font-weight:800;text-align:center;margin:6px 0;background:#dfe6e9;padding:6px;border-radius:10px"></div>
+ <div style="overflow:auto;max-height:48vh"><div id="tt"></div></div>
+ <div class="row" style="margin-top:8px"><button class="b bk">⬅ Menu</button></div></div></div>
+
+<div id="hud" class="scr">
+ <div id="top">
+  <span id="hn"></span>
+  <span id="hp"></span>
+  <span><span id="hs"></span> <span id="comboBadge">🔥 2x</span></span>
+  <span id="hc"></span>
+  <span id="hl"></span>
+ </div>
+ <div id="qb"></div><div id="hint"></div><div id="sp"></div>
+ <div id="ctl"><button class="rb" id="bl">◀</button><button class="rb" id="bu">▲</button><button class="rb" id="br">▶</button></div>
+ <div id="ans" class="hide"></div>
+</div>
+
+<div id="fb" class="ov"><div class="card"><h2 id="ft"></h2><div id="fa"></div><div id="fs" style="margin:6px 0;font-weight:700"></div><div id="fe" style="margin-bottom:10px"></div><button class="b" id="fn" style="background:#27ae60">Teruskan ➡️</button></div></div>
+
+<div id="res" class="ov"><div class="card"><h2 id="rt">Tamat!</h2><div id="rst" style="font-size:44px"></div><div id="rd" style="margin:6px 0;font-weight:700"></div>
+ <div id="sst" style="font-size:15px;margin:6px 0"></div>
+ <div class="row"><button class="b" id="rAgain" style="background:#f39c12">🔁 Main Lagi</button><button class="b" id="rNext" style="background:#27ae60">⏭ Peringkat Seterusnya</button><button class="b" id="rMenu" style="background:#2980b9">🏠 Menu</button></div></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// ====== TETAPAN GURU ======
+// Tampal URL Web App Google Apps Script anda di dalam tanda petik di bawah (pilihan):
+const SHEET_URL = '';
+
+// ====== BANK SOALAN: 4 PERINGKAT (32 SOALAN) ======
+const LEVELS=[
+{n:'Peringkat 1: Asas Sifat & Warna',e:'🌈',c:'#ff9f43',qs:[
+{q:'🧕 Baju kurung yang dipakai oleh Siti berwarna ____.',o:['tinggi','manis','merah'],a:2,ex:'"Merah" ialah kata adjektif warna yang menerangkan warna baju.'},
+{q:'🌴 Pokok kelapa di tepi pantai itu sangat ____.',o:['tinggi','masam','pantas'],a:0,ex:'"Tinggi" ialah kata adjektif ukuran yang menerangkan ketinggian pokok.'},
+{q:'⚽ Bola sepak itu berbentuk ____.',o:['bulat','pahit','lembut'],a:0,ex:'"Bulat" ialah kata adjektif bentuk. Pahit dan lembut bukan bentuk.'},
+{q:'🎁 Amin berasa sangat ____ apabila mendapat hadiah daripada ibunya.',o:['sedih','gembira','takut'],a:1,ex:'"Gembira" ialah kata adjektif perasaan yang sesuai apabila menerima hadiah.'},
+{q:'🎂 Kek coklat yang dibuat oleh ibu sangat ____.',o:['lazat','tinggi','luas'],a:0,ex:'"Lazat" ialah kata adjektif rasa yang menerangkan keenakan makanan.'},
+{q:'🍋 Buah limau nipis itu sangat ____ rasanya.',o:['masam','panjang','bising'],a:0,ex:'"Masam" ialah kata adjektif pancaindera rasa.'},
+{q:'🌧️ Air sungai itu menjadi ____ selepas hujan turun dengan lebat.',o:['keruh','manis','merah'],a:0,ex:'"Keruh" ialah kata adjektif yang menerangkan air yang kotor dan berlumpur.'},
+{q:'🐘 Gajah ialah haiwan darat yang berbadan ____.',o:['besar','nipis','masin'],a:0,ex:'"Besar" ialah kata adjektif ukuran yang menerangkan saiz gajah.'}]},
+
+{n:'Peringkat 2: Waktu, Jarak & Cara',e:'🚀',c:'#00b894',qs:[
+{q:'🏠 Rumah nenek tidak ____ dari sekolah saya, hanya 5 minit berjalan kaki.',o:['manis','dekat','bulat'],a:1,ex:'"Dekat" ialah kata adjektif jarak yang menerangkan kedudukan yang tidak jauh.'},
+{q:'🌅 Kami bertolak ke sekolah pada waktu ____ sebelum matahari terbit.',o:['pagi','bulat','keras'],a:0,ex:'"Pagi" ialah kata adjektif waktu yang menunjukkan masa.'},
+{q:'🐢 Kura-kura bergerak dengan ____ manakala arnab berlari dengan pantas.',o:['laju','perlahan','masam'],a:1,ex:'"Perlahan" ialah kata adjektif cara yang menerangkan pergerakan kura-kura.'},
+{q:'🏎️ Kereta lumba itu dipandu dengan sangat ____ di litar.',o:['deras','laju','singkat'],a:1,ex:'"Laju" ialah kata adjektif cara yang sesuai untuk kenderaan bergerak pantas.'},
+{q:'🕰️ Jam dinding antik di ruang tamu itu sudah ____ usianya.',o:['lama','segera','nyaring'],a:0,ex:'"Lama" ialah kata adjektif waktu yang menunjukkan tempoh masa yang panjang.'},
+{q:'🌌 Bintang-bintang di langit kelihatan sangat ____ dari bumi.',o:['jauh','tebal','tawar'],a:0,ex:'"Jauh" ialah kata adjektif jarak.'},
+{q:'⚡ Murid-murid diminta beratur dengan ____ apabila loceng kecemasan berbunyi.',o:['segera','lewat','kasar'],a:0,ex:'"Segera" ialah kata adjektif waktu yang bermaksud cepat atau serta-merta.'},
+{q:'🌊 Air sungai mengalir dengan ____ selepas hujan lebat di hulu.',o:['deras','kencang','lemah'],a:0,ex:'"Deras" ialah kata adjektif cara yang khusus untuk aliran air yang laju.'}]},
+
+{n:'Peringkat 3: Pancaindera & Petikan',e:'🔎',c:'#0984e3',qs:[
+{q:'🐱 “Kucing parsi itu mempunyai bulu yang sangat lembut.” Apakah kata adjektif dalam ayat ini?',o:['kucing','bulu','lembut'],a:2,ex:'"Lembut" menerangkan sifat bulu kucing melalui deria sentuh.'},
+{q:'🎶 Suara penyanyi wanita itu sangat ____ sehingga memukau penonton.',o:['merdu','busuk','licin'],a:0,ex:'"Merdu" ialah kata adjektif pancaindera dengar yang bermaksud sedap didengar.'},
+{q:'🗑️ Sampah sarap yang tidak dibuang itu berbau sangat ____.',o:['wangi','busuk','kelat'],a:1,ex:'"Busuk" ialah kata adjektif pancaindera bau.'},
+{q:'🧊 Permukaan lantai yang basah itu sangat ____ dan berbahaya.',o:['licin','kesat','tumpul'],a:0,ex:'"Licin" ialah kata adjektif pancaindera sentuh.'},
+{q:'🏢 “Menara berkembar itu sangat tinggi.” Apakah jenis kata adjektif bagi “tinggi”?',o:['Warna','Ukuran','Perasaan'],a:1,ex:'"Tinggi" menerangkan ketinggian atau saiz, maka ia kata adjektif ukuran.'},
+{q:'📖 Suasana di dalam perpustakaan sekolah sangat ____.',o:['bising','tenang','masam'],a:1,ex:'"Tenang" menerangkan keadaan yang aman dan tidak bising.'},
+{q:'🗡️ Pisau yang ____ itu perlu diasah supaya mudah memotong daging.',o:['tumpul','tajam','bengkok'],a:0,ex:'"Tumpul" bermaksud tidak tajam, merupakan kata adjektif sifat/bentuk.'},
+{q:'🌸 Bunga mawar di taman itu bukan sahaja cantik tetapi juga berbau ____.',o:['harum','hanyir','hapak'],a:0,ex:'"Harum" ialah kata adjektif pancaindera bau yang menyenangkan.'}]},
+
+{n:'Peringkat 4: Cabaran Pakar Bahasa',e:'👑',c:'#e84393',qs:[
+{q:'✏️ Pilih ayat yang menggunakan kata adjektif dengan BETUL.',o:['Air sungai itu sangat tinggi.','Rumah banglo itu sangat manis.','Pemandangan di pulau itu sangat indah.'],a:2,ex:'"Indah" sesuai menerangkan pemandangan. Air tidak tinggi dan rumah tidak manis.'},
+{q:'🔎 Pilih ayat yang mengandungi DUA kata adjektif.',o:['Amir membaca buku cerita di perpustakaan.','Rumah besar itu mempunyai pagar biru.','Kakak membeli sebiji kek di kedai.'],a:1,ex:'"Besar" (ukuran) dan "biru" (warna) ialah dua kata adjektif dalam ayat tersebut.'},
+{q:'🐟 Bau ____ ikan keli itu dapat dihilangkan dengan membasuhnya menggunakan air asam jawa.',o:['hanyir','hapak','tengik'],a:0,ex:'"Hanyir" ialah kata adjektif pancaindera bau khusus untuk ikan atau darah.'},
+{q:'🥥 Minyak masak yang disimpan terlalu lama akan berbau ____.',o:['tengik','wangi','hangit'],a:0,ex:'"Tengik" ialah bau tidak sedap pada minyak atau santan yang sudah basi.'},
+{q:'🧣 Kain selendang sutera itu terasa sangat ____ apabila disentuh.',o:['halus','kasar','keras'],a:0,ex:'"Halus" ialah kata adjektif pancaindera sentuh yang sesuai untuk kain sutera.'},
+{q:'🛤️ Jalan raya menuju ke kampung itu agak ____ dan berselekoh tajam.',o:['sempit','kempis','buncit'],a:0,ex:'"Sempit" ialah kata adjektif ukuran yang bermaksud tidak luas atau tidak lebar.'},
+{q:'😤 Ayah berasa ____ apabila melihat adik menconteng dinding ruang tamu.',o:['marah','rindu','kagum'],a:0,ex:'"Marah" ialah kata adjektif perasaan yang sesuai dalam situasi tersebut.'},
+{q:'🏆 Pilih kata adjektif yang BUKAN tergolong dalam jenis pancaindera.',o:['pahit','merdu','lewat'],a:2,ex:'"Lewat" ialah kata adjektif waktu, manakala pahit (rasa) dan merdu (dengar) ialah pancaindera.'}]}
+];
+
+const ALL=LEVELS.flatMap(l=>l.qs);
+const NOTES=[
+['🌟','1. Sifatan / Keadaan','Menerangkan perangai atau keadaan. Contoh: rajin, baik, cerdik, tenang, sihat, kuat.'],
+['🎨','2. Warna','Menerangkan jenis warna. Contoh: merah, biru, hijau, kuning, ungu, kelabu.'],
+['📏','3. Ukuran','Menerangkan saiz atau dimensi. Contoh: tinggi, rendah, besar, kecil, panjang, sempit.'],
+['⚪','4. Bentuk','Menerangkan rupa bentuk sesuatu. Contoh: bulat, leper, bujur, bengkok, lurus, segi empat.'],
+['🕰️','5. Waktu','Menerangkan konsep masa. Contoh: pagi, lewat, segera, lama, baharu, silam.'],
+['📍','6. Jarak','Menerangkan ruang antara dua tempat. Contoh: jauh, dekat, hampir, nyaris.'],
+['⚡','7. Cara','Menerangkan kelakuan atau pergerakan. Contoh: pantas, laju, perlahan, deras, lincah.'],
+['😊','8. Perasaan','Menerangkan emosi atau perasaan hati. Contoh: gembira, sedih, marah, takut, rindu, malu.'],
+['🖐️','9. Pancaindera','Menerangkan deria rasa, pandang, dengar, bau & sentuh. Contoh: manis, cantik, merdu, harum, lembut, hanyir.']
+];
+
+const $=id=>document.getElementById(id),GC=[0xff5fa2,0x2ecc71,0x3498db],GS=['#ff5fa2','#2ecc71','#3498db'],lanes=[-2.6,0,2.6];
+const LS={g(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'"'}[c]));
+let P={n:'',k:'',av:'L'},musicOn=true,mode='menu',st='idle',off=0,speed=-6,T=0,lane=1,vy=0,jy=0,gate=null,coins=[],sp=0,tRun=0,li=0,qi=0,lives=3,score=0,cN=0,right=0,combo=0,Q=null,lastT=0,chosen=0;
+
+// ====== THREE.JS ======
+const R=new THREE.WebGLRenderer({canvas:$('c'),antialias:true});R.setPixelRatio(Math.min(devicePixelRatio||1,2));
+const sc=new THREE.Scene();sc.background=new THREE.Color(0x8fd3ff);sc.fog=new THREE.Fog(0x8fd3ff,35,110);
+const cam=new THREE.PerspectiveCamera(60,1,.1,200);
+sc.add(new THREE.HemisphereLight(0xffffff,0x88aa88,.95));const dl=new THREE.DirectionalLight(0xffffff,.6);dl.position.set(5,10,6);sc.add(dl);
+function rs(){const w=innerWidth,h=innerHeight;R.setSize(w,h);cam.aspect=w/h;cam.fov=w/h<1?80:60;cam.updateProjectionMatrix()}addEventListener('resize',rs);
+const MC={};function M(c){return MC[c]||(MC[c]=new THREE.MeshLambertMaterial({color:c,flatShading:true}))}
+function box(w,h,d,c,x,y,z,p){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(c));m.position.set(x,y,z);p&&p.add(m);return m}
+function sph(r,c,x,y,z,p,sx,sy,sz){const m=new THREE.Mesh(new THREE.SphereGeometry(r,12,10),M(c));m.position.set(x,y,z);if(sx)m.scale.set(sx,sy,sz);p&&p.add(m);return m}
+function cyl(rt,rb,h,c,x,y,z,p,sg){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,sg||8),M(c));m.position.set(x,y,z);p&&p.add(m);return m}
+function cone(r,h,c,x,y,z,p){const m=new THREE.Mesh(new THREE.ConeGeometry(r,h,7),M(c));m.position.set(x,y,z);p&&p.add(m);return m}
+function lab(lines,bg,fg,w,h){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,w,h);x.strokeStyle='#fff';x.lineWidth=10;x.strokeRect(5,5,w-10,h-10);x.fillStyle=fg;x.textAlign='center';x.textBaseline='middle';
+ lines.forEach(([t,fs,y])=>{x.font='800 '+fs+'px "Baloo 2",Arial';while(x.measureText(t).width>w-30&&fs>20){fs-=4;x.font='800 '+fs+'px "Baloo 2",Arial'}x.fillText(t,w/2,y)});return new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c)})}
+
+// Dunia
+const dec=[];function ad(o,z){o.userData.z0=z;sc.add(o);dec.push(o)}
+function buildWorld(){
+ box(300,.1,300,0x7ed957,0,-.1,-90,sc);box(10,.1,300,0x5d6d7e,0,-.04,-90,sc);
+ lanes.forEach(x=>[-.55,.55].forEach(d=>box(.12,.12,300,0xbdc3c7,x+d,.05,-90,sc)));
+ for(let i=0;i<60;i++){const g=new THREE.Group();box(9,.08,.4,0x8d6e63,0,.03,0,g);ad(g,-i*2)}
+ const PAS=[0xffb3c1,0xb5ead7,0xc7ceea,0xffdac1,0xe2f0cb],W=['tinggi','merah','manis','cantik','lembut','bulat','gembira','jauh','pantas','merdu'];
+ for(let i=0;i<15;i++)[-1,1].forEach((s,j)=>{const g=new THREE.Group(),t=(i+j)%4;
+  if(t==0){cyl(.2,.25,1.6,0x8d6e63,s*7.5,.8,0,g);cone(1.2,3,0x27ae60,s*7.5,3,0,g)}
+  else if(t==1){const h=4+(i*7%5);box(4,h,4,PAS[i%5],s*11,h/2,0,g);box(4.4,.4,4.4,0xe17055,s*11,h+.2,0,g)}
+  else if(t==2){cyl(.1,.1,4.5,0x636e72,s*5.6,2.25,0,g);sph(.35,0xfff176,s*5.6,4.6,0,g)}
+  else{cyl(.08,.08,2.6,0x8d6e63,s*6.8,1.3,0,g);const b=new THREE.Mesh(new THREE.PlaneGeometry(2.4,1.1),lab([[W[(i+j*3)%10],80,60]],'#fff59d','#d35400',256,120));b.position.set(s*6.8,2.9,0);b.rotation.y=-s*.5;g.add(b)}
+  ad(g,-i*8)});
+ for(let i=0;i<5;i++){const g=new THREE.Group();for(let k=0;k<12;k++){const f=new THREE.Mesh(new THREE.ConeGeometry(.32,.7,3),M(k%2?0xffffff:0xe53935));f.position.set(-5.5+k,5.1,0);f.rotation.z=Math.PI;g.add(f)}cyl(.05,.05,12,0x555555,0,5.45,0,g).rotation.z=Math.PI/2;ad(g,-i*24-4)}
+ for(let i=0;i<4;i++)[-1,1].forEach((s,j)=>{if((i+j)%2)return;const g=new THREE.Group(),x=s*(20+i*2),y=8+i*1.5;cyl(4,3.4,1,0x7ed957,x,y,0,g,10);cone(3.4,4,0x8d6e63,x,y-2.5,0,g).rotation.x=Math.PI;cone(1.3,3,0x27ae60,x+1,y+2.2,0,g);box(.8,y-.5,.3,0x9be7ff,x-s*3.2,(y-.5)/2,0,g);ad(g,-i*30-10)});
+}
+
+// Watak
+const hero=new THREE.Group(),H={};sc.add(hero);
+function buildHero(av){hero.clear();const sk=0xffcc99,g=hero;
+ box(.7,.8,.4,av=='L'?0x2e86de:0xe84393,0,1.2,0,g);
+ const hd=new THREE.Group();hd.position.y=1.95;g.add(hd);
+ sph(.4,sk,0,0,0,hd);sph(.07,0x222222,-.15,.05,-.37,hd);sph(.07,0x222222,.15,.05,-.37,hd);box(.22,.06,.04,0xc0392b,0,-.14,-.39,hd);
+ if(av=='L'){box(.84,.26,.84,0xf1c40f,0,.36,0,hd);box(.6,.06,.45,0xe67e22,0,.28,-.5,hd)}
+ else{sph(.47,0x8e44ad,0,.02,.14,hd,1,1.05,1);box(.8,.5,.4,0x8e44ad,0,-.5,.1,hd)}
+ const lim=(x,y,c,w,h)=>{const p=new THREE.Group();p.position.set(x,y,0);box(w,h,w,c,0,-h/2,0,p);g.add(p);return p};
+ H.la=lim(-.47,1.55,sk,.2,.7);H.ra=lim(.47,1.55,sk,.2,.7);H.ll=lim(-.2,.8,0x34495e,.26,.8);H.rl=lim(.2,.8,0x34495e,.26,.8);
+ box(.3,.14,.42,0xffffff,0,-.76,-.05,H.ll);box(.3,.14,.42,0xffffff,0,-.76,-.05,H.rl);
+ box(.5,.6,.25,0xe74c3c,0,1.2,.33,g);const s=new THREE.Mesh(new THREE.OctahedronGeometry(.14),M(0xf1c40f));s.position.set(0,1.2,.48);s.scale.z=.4;g.add(s)}
+const pet=new THREE.Group(),PL=[];sc.add(pet);
+(function(){const c=0xf39c12;sph(.3,c,0,.5,0,pet,1,1,1.6);sph(.24,c,0,.78,-.5,pet);[-.12,.12].forEach(x=>cone(.08,.22,c,x,1.02,-.5,pet));sph(.04,0x222222,-.09,.8,-.72,pet);sph(.04,0x222222,.09,.8,-.72,pet);box(.07,.07,.5,c,0,.75,.62,pet).rotation.x=-.6;
+ [[-.15,-.3],[.15,-.3],[-.15,.3],[.15,.3]].forEach(([x,z])=>{const l=new THREE.Group();l.position.set(x,.3,z);box(.1,.3,.1,c,0,-.15,0,l);pet.add(l);PL.push(l)})})();
+
+// Gerbang jawapan
+function mkGate(opts){const g=new THREE.Group();opts.forEach((t,i)=>{const e=new THREE.Group(),c=GC[i];e.position.x=lanes[i];
+ [-1,1].forEach(s=>cyl(.12,.12,3.2,c,s*1.05,1.6,0,e));
+ const sh=t.length<=13,b=new THREE.Mesh(new THREE.PlaneGeometry(2.3,1.25),lab(sh?[['ABC'[i],85,65],[t,64,170]]:[['ABC'[i],170,125]],GS[i],'#fff',480,260));b.position.y=3.75;e.add(b);
+ const gl=new THREE.Mesh(new THREE.PlaneGeometry(2.1,3.2),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.2,side:2}));gl.position.y=1.6;e.add(gl);e.userData.gl=gl;
+ box(2.1,.06,1.6,c,0,.05,.6,e);g.add(e)});return g}
+function glow(){if(gate)gate.children.forEach((e,i)=>{const on=i==lane;e.userData.gl.material.opacity=on?.55:.2;e.scale.setScalar(on?1.08:1)})}
+
+// ====== BUNYI ======
+let AC;function au(){try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();AC.state=='suspended'&&AC.resume()}catch(e){}}
+function tone(f,d,ty,v,at){if(!AC)return;const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+(at||0);o.type=ty||'sine';o.frequency.value=f;g.gain.setValueAtTime(v||.12,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+d)}
+const sfx={coin(){tone(988,.1,'square',.06);tone(1319,.15,'square',.06,.08)},ok(){[523,659,784,1047].forEach((f,i)=>tone(f,.2,'triangle',.15,i*.1))},no(){tone(200,.3,'sawtooth',.1);tone(150,.4,'sawtooth',.1,.2)},jump(){tone(440,.15,'sine',.1)}};
+let mi=0;const mel=[262,330,392,330,294,349,440,349];
+setInterval(()=>{if(musicOn&&AC&&AC.state=='running'){tone(mel[mi%8],.25,'triangle',.05);if(mi%2==0)tone(mel[mi%8]/2,.4,'sine',.05);mi++}},300);
+document.addEventListener('pointerdown',au);document.addEventListener('keydown',au);
+
+// ====== LOGIK PERMAINAN ======
+function prep(q){const ix=[0,1,2].sort(()=>Math.random()-.5);return{q:q.q,opts:ix.map(i=>q.o[i]),c:ix.indexOf(q.a),ex:q.ex}}
+const fill=(q,t)=>q.includes('____')?q.replace('____','<b style="color:#e67e22">'+t+'</b>'):'Jawapan: <b>'+t+'</b>';
+function show(id){document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.id===id));if(id!='hud')mode='menu'}
+function hud(){
+ const n=LEVELS[li].qs.length;
+ $('hn').textContent=P.n+' ('+P.k+')';
+ $('hp').textContent='S'+Math.min(qi+1,n)+'/'+n;
+ $('hs').textContent='⭐'+score;
+ $('hc').textContent='🪙'+cN;
+ $('hl').textContent='❤️'.repeat(Math.max(lives,0))+'🖤'.repeat(3-Math.max(lives,0));
+ const cb=$('comboBadge');
+ if(combo>=2){cb.style.display='inline-block';cb.textContent='🔥 '+combo+'x'}else{cb.style.display='none'}
+}
+function clearW(){if(gate){sc.remove(gate);gate=null}coins.forEach(c=>sc.remove(c.m));coins=[]}
+function startLevel(i){li=i;qi=0;lives=3;score=0;cN=0;right=0;combo=0;lane=1;jy=0;vy=0;clearW();hero.position.set(0,0,0);speed=0;st='run';tRun=2.8;sp=0;$('res').classList.remove('on');$('fb').classList.remove('on');show('hud');mode='play';runUI();hud()}
+function runUI(){$('ans').className='hide';$('qb').innerHTML='🏃 Bersedia! Kutip 🪙 dan lompat (▲) untuk syiling tinggi!';$('hint').textContent='◀ ▶ tukar lorong • ▲ lompat'}
+function spawnCoins(){const l=Math.floor(Math.random()*3),hi=Math.random()<.35;for(let k=0;k<4;k++){const m=cyl(.32,.32,.08,0xffd700,lanes[l],hi?2.6:1,-70-k*2.2,sc,16);m.rotation.x=Math.PI/2;m.userData={};coins.push({m,hi})}}
+function spawnGate(){Q=prep(LEVELS[li].qs[qi]);gate=mkGate(Q.opts);gate.position.z=-70;sc.add(gate);st='appr';
+ $('qb').innerHTML=Q.q;$('ans').innerHTML=Q.opts.map((t,i)=>`<button class="ab" data-i="${i}" style="background:${GS[i]}"><b>${'ABC'[i]}.</b> ${esc(t)}</button>`).join('');$('ans').className='off';$('hint').textContent='Gerbang jawapan sedang menghampiri…';glow()}
+function mv(d){if(mode!='play'||st=='dash'||st=='fb')return;lane=Math.max(0,Math.min(2,lane+d));glow()}
+function up(){if(mode!='play')return;if(st=='choose')pick(lane);else if((st=='run'||st=='appr')&&jy==0){vy=12;sfx.jump()}}
+function pick(i){if(st!='choose')return;lane=i;chosen=i;st='dash';glow();$('ans').className='off'}
+function resolve(){
+ st='fb';const ok=chosen===Q.c;qi++;
+ if(ok){
+  combo++;
+  const bonus=combo>=2?(combo-1)*2:0;
+  score+=(10+bonus);
+  right++;sfx.ok();
+  $('ft').textContent=combo>=2?`HEBAT! KOMBO ${combo}x! (+${10+bonus}⭐)`:'HEBAT! JAWAPAN BETUL! 🎉';
+  $('ft').style.color='#27ae60';
+ }else{
+  combo=0;
+  lives--;sfx.no();
+  $('ft').textContent='ALAMAK! JAWAPAN SALAH 💔';
+  $('ft').style.color='#e74c3c';
+ }
+ hud();
+ $('fa').innerHTML='Jawapan tepat: <b>'+'ABC'[Q.c]+'. '+esc(Q.opts[Q.c])+'</b>';
+ $('fs').innerHTML=fill(Q.q,esc(Q.opts[Q.c]));
+ $('fe').textContent='💡 '+Q.ex;
+ $('fn').textContent=(lives<=0||qi>=LEVELS[li].qs.length)?'Lihat Keputusan ➡️':'Teruskan ➡️';
+ $('fb').classList.add('on');
+}
+$('fn').onclick=()=>{$('fb').classList.remove('on');if(lives<=0||qi>=LEVELS[li].qs.length)finish();else{if(gate){sc.remove(gate);gate=null}hero.position.z=0;st='run';tRun=2.8;sp=0;runUI()}};
+function finish(){clearW();mode='menu';st='idle';const n=LEVELS[li].qs.length,pc=right/n,r=pc>=.85?3:pc>=.6?2:1;
+ $('rt').textContent=lives<=0?'Nyawa habis 💔 Cuba lagi!':'Peringkat Tamat! 🎊';$('rst').textContent='⭐'.repeat(r)+'☆'.repeat(3-r);
+ $('rd').innerHTML=`✅ Betul: ${right}/${n}   🪙 Syiling: ${cN}   ⭐ Markah: ${score}`;$('rNext').style.display=li<LEVELS.length-1?'':'none';
+ const rec={n:P.n,k:P.k,lv:li+1,b:right,t:n,s:r,c:cN,sc:score,d:Date.now()};LS.s('ck_rec',LS.g('ck_rec',[]).concat([rec]).slice(-500));$('res').classList.add('on');sendRec(rec)}
+$('rAgain').onclick=()=>startLevel(li);$('rNext').onclick=()=>startLevel(li+1);$('rMenu').onclick=()=>{$('res').classList.remove('on');show('home')};
+
+// ====== GOOGLE SHEET ======
+async function post(r){const res=await fetch(SHEET_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(r)});const j=await res.json();if(!j.ok)throw 0}
+async function sendRec(r){const el=$('sst');if(!SHEET_URL){el.textContent='💾 Markah disimpan pada peranti ini.';return}el.textContent='☁️ Menghantar markah kepada guru…';
+ try{await post(r);el.textContent='✅ Markah berjaya direkodkan ke Google Sheet guru!'}catch(e){LS.s('ck_q',LS.g('ck_q',[]).concat([r]));el.textContent='⚠️ Tiada internet – markah disimpan & akan dihantar automatik nanti.'}}
+async function flush(){if(!SHEET_URL)return;const a=LS.g('ck_q',[]),rest=[];if(!a.length)return;for(const r of a){try{await post(r)}catch(e){rest.push(r)}}LS.s('ck_q',rest)}
+
+// ====== PAPARAN GURU ======
+let TR=[];const fd=d=>new Date(d).toLocaleString('ms-MY',{dateStyle:'short',timeStyle:'short'});
+function tInit(){
+ const cl=[...new Set(TR.map(r=>r.k))].sort();
+ $('tf').innerHTML='<option value="">Semua kelas</option>'+cl.map(k=>`<option>${esc(k)}</option>`).join('');
+ tRender();
+}
+function tRows(){
+ const f=$('tf').value, lv=$('tlv').value, q=$('tsrch').value.trim().toLowerCase();
+ return TR.filter(r=>(!f||r.k===f)&&(!lv||String(r.lv)===lv)&&(!q||r.n.toLowerCase().includes(q))).slice().reverse();
+}
+function tRender(){
+ const rs=tRows();
+ const av=rs.length?Math.round(rs.reduce((a,r)=>a+(r.t?r.b/r.t:0),0)/rs.length*100):0;
+ $('tavg').textContent=`Jumlah Rekod: ${rs.length} | Purata Ketepatan: ${av}%`;
+ $('tt').innerHTML='<table><tr><th>Nama Murid</th><th>Kelas</th><th>Per.</th><th>Betul</th><th>⭐</th><th>Tarikh</th></tr>'+
+ rs.map(r=>`<tr><td><b>${esc(r.n)}</b></td><td>${esc(r.k)}</td><td>P${r.lv}</td><td>${r.b}/${r.t}</td><td>${r.s}⭐</td><td>${fd(r.d)}</td></tr>`).join('')+'</table>';
+}
+$('tf').onchange=tRender;$('tlv').onchange=tRender;$('tsrch').oninput=tRender;
+$('bCsv').onclick=()=>{const q=v=>'"'+String(v).replace(/"/g,'""')+'"',t='Nama,Kelas,Peringkat,Betul,Jumlah,Peratus,Bintang,Syiling,Tarikh\n'+tRows().map(r=>[q(r.n),q(r.k),r.lv,r.b,r.t,r.t?Math.round(r.b/r.t*100):0,r.s,r.c||0,q(fd(r.d))].join(',')).join('\n');
+ try{navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}$('tm').textContent='✅ Data CSV berjaya disalin! Tampal dalam Excel / Google Sheet.'};
+$('bTch').onclick=()=>{show('tch');$('tm').textContent='';$('tt').innerHTML='';if(!SHEET_URL){$('pinrow').style.display='none';$('tm').textContent='Mod Luar Talian (Rekod pada peranti ini sahaja).';TR=LS.g('ck_rec',[]);tInit()}else{$('pinrow').style.display='flex'}};
+$('bPin').onclick=async()=>{$('tm').textContent='⏳ Memuatkan data daripada Google Sheet…';try{const r=await fetch(SHEET_URL+'?pin='+encodeURIComponent($('pin').value)),j=await r.json();if(!j.ok){$('tm').textContent='❌ '+(j.error||'PIN salah');return}TR=j.rows;$('tm').textContent='';tInit()}catch(e){$('tm').textContent='⚠️ Gagal menyambung ke Google Sheet. Semak internet atau URL.'}};
+
+// ====== UI ======
+function info(t,h){$('it').textContent=t;$('ib').innerHTML=h;show('info')}
+$('bHow').onclick=()=>info('❓ Cara Bermain','<p>🏃 Anda berlari tanpa henti di 3 lorong. Kutip 🪙 syiling (tekan ▲ untuk melompat ambil syiling tinggi).</p><p>🚪 Tiga gerbang jawapan <b style="color:#ff5fa2">A</b>, <b style="color:#2ecc71">B</b>, <b style="color:#3498db">C</b> akan muncul. Tukar lorong (◀ ▶ / leret skrin), kemudian tekan ▲ atau butang jawapan untuk masuk gerbang.</p><p>🔥 <b>Sistem Kombo:</b> Jawab betul berturut-turut untuk mendapat mata bonus kombo!</p><p>❤️ Anda diberi 3 nyawa bagi setiap peringkat. Tiada had masa untuk membaca soalan!</p>');
+$('bLb').onclick=()=>{const r=LS.g('ck_rec',[]).slice().sort((a,b)=>(b.sc||b.b*10)-(a.sc||a.b*10)||b.c-a.c).slice(0,10);info('🏆 Carta Juara (Peranti Ini)',r.length?'<table><tr><th>#</th><th>Nama</th><th>Kelas</th><th>Per.</th><th>Betul</th><th>Markah</th></tr>'+r.map((x,i)=>`<tr><td>${i+1}</td><td><b>${esc(x.n)}</b></td><td>${esc(x.k)}</td><td>P${x.lv}</td><td>${x.b}/${x.t}</td><td>⭐${x.sc||x.b*10}</td></tr>`).join('')+'</table>':'Belum ada rekod. Jadilah juara pertama! 🎮')};
+$('bMus').onclick=()=>{musicOn=!musicOn;$('bMus').textContent=musicOn?'🔊 Muzik':'🔇 Muzik'};
+$('bPlay').onclick=()=>{P.n=$('nm').value.trim();if(!P.n){$('nm').focus();$('nm').style.outline='3px solid #e74c3c';return}$('nm').style.outline='none';P.k=$('kl').value.trim()||'-';LS.s('ck_p',{n:P.n,k:P.k});buildHero(P.av);show('pick')};
+document.querySelectorAll('.bk').forEach(b=>b.onclick=()=>show(b.dataset.to||'home'));
+document.querySelectorAll('.av').forEach(b=>b.onclick=()=>{P.av=b.dataset.a;buildHero(P.av);document.querySelectorAll('.av').forEach(x=>x.classList.toggle('sel',x===b))});
+$('lvl').innerHTML=LEVELS.map((l,i)=>`<button class="b lv" data-i="${i}" style="background:${l.c}">${l.e} ${l.n} (${l.qs.length} soalan)</button>`).join('');
+$('lvl').onclick=e=>{const b=e.target.closest('button');if(b)startLevel(+b.dataset.i)};
+$('nl').innerHTML=NOTES.map((n,i)=>`<div class="nc"><div style="font-size:1.25em;font-weight:800">${n[0]} ${n[1]}</div>${n[2]}<br><button class="b sp" data-i="${i}" style="background:#16a085;font-size:15px;padding:4px 12px;margin-top:4px">🔊 Dengar Nota</button></div>`).join('');
+$('nl').onclick=e=>{const b=e.target.closest('.sp');if(!b)return;try{speechSynthesis.cancel();const n=NOTES[+b.dataset.i],u=new SpeechSynthesisUtterance(n[1]+'. '+n[2]);u.lang='ms-MY';speechSynthesis.speak(u)}catch(x){}};
+$('bNote').onclick=()=>show('notes');
+
+// Kuiz mini
+let MQ=[],mi2=0,ms=0,busy=false;
+$('bMini').onclick=()=>{MQ=ALL.slice().sort(()=>Math.random()-.5).slice(0,8).map(prep);mi2=0;ms=0;miniShow();show('mini')};
+function miniShow(){busy=false;$('mx').textContent='';if(mi2>=8){$('mq').innerHTML='🎉 Tamat Kuiz Mini! Skor anda: '+ms+' / 8';$('mo').innerHTML='';return}const q=MQ[mi2];$('mq').innerHTML='Soalan '+(mi2+1)+'/8<br>'+q.q;$('mo').innerHTML=q.opts.map((t,i)=>`<button class="b" data-i="${i}" style="background:${GS[i]}">${'ABC'[i]}. ${esc(t)}</button>`).join('')}
+$('mo').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;busy=true;const q=MQ[mi2],ok=+b.dataset.i===q.c;if(ok)ms++;ok?sfx.ok():sfx.no();$('mx').innerHTML=(ok?'✅ Betul! ':'❌ Kurang tepat. ')+fill(q.q,esc(q.opts[q.c]))+'<br>💡 '+q.ex;mi2++;setTimeout(miniShow,2800)};
+
+// Kawalan
+$('bl').onclick=()=>mv(-1);$('br').onclick=()=>mv(1);$('bu').onclick=up;
+$('ans').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)};
+addEventListener('keydown',e=>{if(mode!='play')return;const k=e.key;if(k=='ArrowLeft'||k=='a'||k=='A')mv(-1);else if(k=='ArrowRight'||k=='d'||k=='D')mv(1);else if(k=='ArrowUp'||k==' '||k=='w'||k=='W'){e.preventDefault();up()}else if('123'.includes(k)&&k)pick(+k-1)});
+let tx0=0,ty0=0;addEventListener('touchstart',e=>{tx0=e.touches[0].clientX;ty0=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{if(mode!='play')return;const dx=e.changedTouches[0].clientX-tx0,dy=e.changedTouches[0].clientY-ty0;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))mv(dx>0?1:-1);else if(dy<-40)up()},{passive:true});
+
+// ====== GELUNG UTAMA ======
+const camP=new THREE.Vector3(0,1.9,5.5),camL=new THREE.Vector3(0,1.3,0);
+function loop(t){requestAnimationFrame(loop);const dt=Math.min((t-lastT)/1000,.05)||0;lastT=t;T+=dt;
+ if(mode=='menu'){speed=-6;hero.rotation.y=pet.rotation.y=Math.PI;hero.position.set(0,0,0)}
+ else{hero.rotation.y=pet.rotation.y=0;
+  if(st=='run'){speed+=(16-speed)*Math.min(1,dt*3);tRun-=dt;sp-=dt;if(sp<=0){spawnCoins();sp=1.1}if(tRun<=0)spawnGate()}
+  else if(st=='appr'){gate.position.z+=speed*dt;speed=Math.max(3,Math.min(16,(-6-gate.position.z)*1.2));
+   if(gate.position.z>=-6){gate.position.z=-6;speed=0;st='choose';$('ans').className='';$('hint').textContent='◀ ▶ pilih lorong • ▲ / Space masuk gerbang • atau tekan 1 2 3';glow()}}
+  else if(st=='dash'){speed=0;hero.position.z-=18*dt;if(hero.position.z<=gate.position.z+.4){hero.position.z=gate.position.z+.4;resolve()}}
+  else speed=0;
+  hero.position.x+=(lanes[lane]-hero.position.x)*Math.min(1,dt*12);
+  if(jy>0||vy>0){jy+=vy*dt;vy-=30*dt;if(jy<=0){jy=0;vy=0}}
+  for(let i=coins.length-1;i>=0;i--){const c=coins[i],m=c.m;m.position.z+=speed*dt;m.rotation.z+=dt*4;
+   if(Math.abs(m.position.z-hero.position.z)<.8&&Math.abs(m.position.x-hero.position.x)<.9&&(c.hi?jy>1:jy<1.3)){cN++;score+=1;sfx.coin();sc.remove(m);coins.splice(i,1);hud()}
+   else if(m.position.z>12){sc.remove(m);coins.splice(i,1)}}}
+ off+=speed*dt;for(const o of dec)o.position.z=((o.userData.z0+off+110)%120+120)%120-110;
+ const run=mode=='menu'||st=='run'||st=='appr'||st=='dash',f=T*(run?12:3),a=run?1:.15;
+ H.ll.rotation.x=Math.sin(f)*.9*a;H.rl.rotation.x=-Math.sin(f)*.9*a;
+ if(jy>0){H.la.rotation.x=H.ra.rotation.x=-2.5}else{H.la.rotation.x=-Math.sin(f)*.8*a;H.ra.rotation.x=Math.sin(f)*.8*a}
+ hero.position.y=jy+(jy==0?Math.abs(Math.sin(f))*.08*a:0);
+ PL.forEach((l,i)=>l.rotation.x=Math.sin(f*1.2+(i%2?Math.PI:0))*.8*a);
+ const side=hero.position.x<0?1.1:-1.1;pet.position.x+=((mode=='menu'?-1.2:hero.position.x+side)-pet.position.x)*Math.min(1,dt*6);pet.position.z=hero.position.z+(mode=='menu'?.3:1.3);pet.position.y=Math.abs(Math.sin(f*1.2))*.1*a;
+ const play=mode=='play';camP.lerp(new THREE.Vector3(...(play?(cam.aspect<1?[0,5.2,10]:[0,4.4,7.8]):[0,1.9,5.5])),Math.min(1,dt*3));
+ camL.lerp(new THREE.Vector3(...(play?[0,2.4,-6]:[0,1.3,0])),Math.min(1,dt*3));cam.position.copy(camP);cam.lookAt(camL);
+ R.render(sc,cam)}
+
+function init(){buildWorld();buildHero(P.av);rs();const p=LS.g('ck_p',null);if(p){$('nm').value=p.n;$('kl').value=p.k}flush();requestAnimationFrame(loop)}
+Promise.race([document.fonts?document.fonts.load('800 40px "Baloo 2"'):0,new Promise(r=>setTimeout(r,1500))]).catch(()=>{}).then(init);
+</script></body></html>

@@ -1,0 +1,1324 @@
+
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KUIZ PENGUKUHAN KATA ADJEKTIF — MISI KATA ADJEKTIF — EJEN ALI</title>
+
+  <!-- Tailwind CSS untuk susun atur responsif -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fon futuristik & mesra bacaan murid Tahun 4 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Orbitron', 'Chakra Petch', 'sans-serif'],
+            tech: ['Chakra Petch', 'sans-serif'],
+            body: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =========================================================================
+       PUSAT KAWALAN MISI MATA — TEMA EJEN ALI (BIRU GELAP LEMBUT, CYAN, UNGU, PUTIH)
+       ========================================================================= */
+    :root {
+      --mata-bg-start: #0c1f46;
+      --mata-bg-mid: #132d63;
+      --mata-bg-end: #192456;
+      --holo-surface: rgba(14, 37, 82, 0.84);
+      --cyan-glow: #22d3ee;
+      --blue-neon: #38bdf8;
+      --purple-neon: #a855f7;
+      --success-bright: #34d399;
+      --danger-alert: #f43f5e;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #ffffff;
+      background-color: var(--mata-bg-start);
+      background-image:
+        radial-gradient(circle at 14% 22%, rgba(34, 211, 238, 0.22), transparent 38%),
+        radial-gradient(circle at 82% 18%, rgba(168, 85, 247, 0.2), transparent 44%),
+        radial-gradient(circle at 65% 82%, rgba(56, 189, 248, 0.18), transparent 48%),
+        linear-gradient(145deg, var(--mata-bg-start) 0%, var(--mata-bg-mid) 54%, var(--mata-bg-end) 100%);
+    }
+
+    /* Grid teknologi halus Pusat Kawalan MATA */
+    .mata-grid-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(to right, rgba(34, 211, 238, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(168, 85, 247, 0.07) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(circle at 55% 45%, rgba(0, 0, 0, 0.95) 30%, rgba(0, 0, 0, 0.35) 100%);
+    }
+
+    /* Simbol radar / misi MATA halus di latar belakang */
+    .mata-radar-bg {
+      position: fixed;
+      right: -90px;
+      bottom: -90px;
+      width: 380px;
+      height: 380px;
+      border-radius: 999px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.18;
+      border: 1.5px solid rgba(34, 211, 238, 0.55);
+      box-shadow:
+        inset 0 0 0 58px transparent,
+        inset 0 0 0 60px rgba(56, 189, 248, 0.38),
+        inset 0 0 0 118px transparent,
+        inset 0 0 0 120px rgba(168, 85, 247, 0.32);
+    }
+
+    /* Bayangan bandar futuristik halus di latar belakang */
+    .mata-city-silhouette {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 118px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.24;
+      background:
+        linear-gradient(to top, rgba(12, 31, 70, 0.92), transparent),
+        repeating-linear-gradient(
+          90deg,
+          rgba(30, 66, 128, 0.85) 0px,
+          rgba(30, 66, 128, 0.85) 30px,
+          transparent 30px,
+          transparent 44px,
+          rgba(59, 63, 138, 0.78) 44px,
+          rgba(59, 63, 138, 0.78) 66px,
+          transparent 66px,
+          transparent 88px
+        );
+      border-top: 1px solid rgba(34, 211, 238, 0.25);
+    }
+
+    /* Panel hologram Pusat Kawalan MATA */
+    .holo-card {
+      position: relative;
+      background: var(--holo-surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(34, 211, 238, 0.48);
+      border-radius: 22px;
+      box-shadow:
+        0 14px 36px rgba(5, 15, 38, 0.45),
+        0 0 24px rgba(34, 211, 238, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .holo-card.state-correct {
+      border-color: rgba(52, 211, 153, 0.85);
+      box-shadow:
+        0 14px 36px rgba(5, 15, 38, 0.42),
+        0 0 28px rgba(52, 211, 153, 0.34);
+    }
+
+    .holo-card.state-wrong {
+      border-color: rgba(244, 63, 94, 0.85);
+      box-shadow:
+        0 14px 36px rgba(5, 15, 38, 0.42),
+        0 0 26px rgba(244, 63, 94, 0.35);
+      animation: panelAlertShake 0.32s ease-in-out;
+    }
+
+    /* Ruang watak Ejen Ali di sebelah kiri */
+    .ali-station {
+      position: relative;
+      background: linear-gradient(
+        180deg,
+        rgba(17, 45, 96, 0.84) 0%,
+        rgba(28, 38, 92, 0.86) 62%,
+        rgba(14, 34, 74, 0.9) 100%
+      );
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(56, 189, 248, 0.48);
+      border-radius: 24px;
+      box-shadow:
+        0 14px 34px rgba(4, 13, 33, 0.42),
+        0 0 22px rgba(34, 211, 238, 0.14);
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    /* Cahaya kejayaan di sekeliling Ali apabila jawapan betul */
+    .ali-station.ali-success-aura {
+      border-color: #34d399;
+      box-shadow:
+        0 0 28px rgba(34, 211, 238, 0.55),
+        0 0 46px rgba(168, 85, 247, 0.42),
+        0 0 64px rgba(52, 211, 153, 0.38);
+    }
+
+    /* Kesan amaran merah ringkas di sekeliling watak/panel apabila jawapan salah */
+    .ali-station.ali-wrong-aura {
+      border-color: #fb7185;
+      box-shadow:
+        0 0 26px rgba(244, 63, 94, 0.48),
+        0 12px 28px rgba(4, 13, 33, 0.45);
+      animation: panelAlertShake 0.32s ease-in-out;
+    }
+
+    /* Gerakan sangat halus & bersedia pada watak Ali */
+    @keyframes aliReadyStance {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-3px);
+      }
+    }
+
+    .ali-character-float {
+      animation: aliReadyStance 4.2s ease-in-out infinite;
+    }
+
+    .ali-aura-ring {
+      opacity: 0;
+      transform: scale(0.92);
+      transition: opacity 0.3s ease, transform 0.35s ease;
+    }
+
+    .ali-station.ali-success-aura .ali-aura-ring {
+      opacity: 1;
+      transform: scale(1.04);
+    }
+
+    @keyframes panelAlertShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-3px); }
+    }
+
+    /* Butang utama neon */
+    .btn-mission-primary {
+      background: linear-gradient(135deg, #06b6d4 0%, #2563eb 52%, #9333ea 100%);
+      border: 2px solid rgba(186, 230, 253, 0.85);
+      color: #ffffff;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 8px 24px rgba(34, 211, 238, 0.35);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-mission-primary:hover {
+      transform: translateY(-2px) scale(1.015);
+      filter: brightness(1.08);
+      box-shadow: 0 12px 30px rgba(34, 211, 238, 0.5), 0 0 22px rgba(168, 85, 247, 0.35);
+    }
+
+    .btn-mission-primary:active {
+      transform: translateY(1px) scale(0.975);
+    }
+
+    /* Kad jawapan hologram 2 x 2 (A | B di atas, C | D di bawah) */
+    .holo-option {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      min-height: 82px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      text-align: left;
+      color: #ffffff;
+      background: linear-gradient(145deg, rgba(16, 44, 96, 0.92), rgba(28, 52, 112, 0.88));
+      border: 2px solid rgba(56, 189, 248, 0.5);
+      box-shadow: 0 8px 20px rgba(4, 13, 33, 0.38);
+      cursor: pointer;
+      transition:
+        transform 0.15s ease,
+        border-color 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    @media (min-width: 768px) {
+      .holo-option {
+        min-height: 98px;
+        padding: 18px 20px;
+      }
+    }
+
+    .holo-option:hover:not(:disabled) {
+      transform: translateY(-3px) scale(1.01);
+      border-color: #22d3ee;
+      background: linear-gradient(145deg, rgba(22, 60, 126, 0.96), rgba(45, 62, 138, 0.94));
+      box-shadow: 0 12px 26px rgba(34, 211, 238, 0.28), 0 0 20px rgba(34, 211, 238, 0.25);
+    }
+
+    .holo-option:active:not(:disabled) {
+      transform: scale(0.975);
+    }
+
+    .holo-letter {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 800;
+      font-size: 1.08rem;
+      color: #67e8f9;
+      background: rgba(9, 25, 58, 0.9);
+      border: 1.5px solid rgba(34, 211, 238, 0.65);
+      transition: all 0.2s ease;
+    }
+
+    .holo-option:hover:not(:disabled) .holo-letter {
+      background: #22d3ee;
+      color: #061833;
+      border-color: #cffafe;
+    }
+
+    /* Keadaan jawapan BETUL (lebih cerah & neon) */
+    .holo-option.is-correct {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.42), rgba(6, 182, 212, 0.46)) !important;
+      border-color: #6ee7b7 !important;
+      box-shadow: 0 0 26px rgba(52, 211, 153, 0.6), 0 0 40px rgba(34, 211, 238, 0.35) !important;
+      animation: correctCardPulse 0.42s ease-out;
+    }
+
+    .holo-option.is-correct .holo-letter {
+      background: #34d399 !important;
+      color: #052e1e !important;
+      border-color: #d1fae5 !important;
+    }
+
+    /* Keadaan jawapan SALAH (merah amaran) */
+    .holo-option.is-wrong {
+      background: linear-gradient(145deg, rgba(190, 18, 60, 0.78), rgba(159, 18, 57, 0.84)) !important;
+      border-color: #fb7185 !important;
+      box-shadow: 0 0 22px rgba(244, 63, 94, 0.5) !important;
+      animation: wrongCardShake 0.34s ease-in-out;
+    }
+
+    .holo-option.is-wrong .holo-letter {
+      background: #f43f5e !important;
+      color: #ffffff !important;
+      border-color: #ffe4e6 !important;
+    }
+
+    @keyframes correctCardPulse {
+      0% { transform: scale(0.98); }
+      55% { transform: scale(1.022); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes wrongCardShake {
+      0%, 100% { transform: translateX(0); }
+      22% { transform: translateX(-7px); }
+      45% { transform: translateX(7px); }
+      68% { transform: translateX(-4px); }
+      85% { transform: translateX(4px); }
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeSlideUp 0.24s ease-out forwards;
+    }
+
+    /* Progress bar di bahagian bawah */
+    .mata-progress-track {
+      height: 16px;
+      border-radius: 999px;
+      background: rgba(9, 25, 58, 0.85);
+      border: 1.5px solid rgba(34, 211, 238, 0.52);
+      padding: 2px;
+      overflow: hidden;
+    }
+
+    .mata-progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #22d3ee 0%, #38bdf8 50%, #c084fc 100%);
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.65);
+      transition: width 0.35s ease;
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-cyan-300 selection:text-slate-950">
+  <!-- Latar belakang Pusat Kawalan MATA -->
+  <div class="mata-grid-layer" aria-hidden="true"></div>
+  <div class="mata-radar-bg" aria-hidden="true"></div>
+  <div class="mata-city-silhouette" aria-hidden="true"></div>
+
+  <div class="relative z-10 min-h-screen flex flex-col justify-between max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-5 gap-4">
+
+    <!-- =====================================================================
+         BAHAGIAN ATAS ANTARAMUKA:
+         Tajuk Misi, SOALAN 1 / 10, MARKAH: 0 & 🔊 AUDIO: ON
+         ===================================================================== -->
+    <header class="holo-card px-4 py-3 sm:px-6 sm:py-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Kiri/Atas: MATA Logo + MISI KATA ADJEKTIF + SOALAN X / 10 -->
+        <div class="flex flex-wrap items-center gap-3 sm:gap-5">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center bg-cyan-400/20 border border-cyan-300/70 shadow-sm shrink-0">
+              <!-- Simbol MATA -->
+              <svg class="w-6 h-6 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M4.5 12C6.8 8.8 9.2 7.5 12 7.5s5.2 1.3 7.5 4.5c-2.3 3.2-4.7 4.5-7.5 4.5s-5.2-1.3-7.5-4.5z" />
+                <circle cx="12" cy="12" r="2.2" fill="currentColor" />
+              </svg>
+            </div>
+            <div>
+              <p class="font-display text-sm sm:text-lg font-black tracking-wider text-white leading-tight">
+                MISI KATA ADJEKTIF
+              </p>
+              <p class="font-tech text-xs text-cyan-200 tracking-wider">
+                PUSAT KAWALAN MATA • EJEN ALI
+              </p>
+            </div>
+          </div>
+
+          <div
+            id="headerQuestionCounter"
+            class="font-display text-sm sm:text-base font-extrabold tracking-wide px-3.5 py-1.5 rounded-xl bg-sky-400/15 border border-cyan-300/50 text-cyan-200"
+          >
+            SOALAN 1 / 10
+          </div>
+        </div>
+
+        <!-- Kanan: MARKAH: 0 dan butang 🔊 AUDIO: ON -->
+        <div class="flex items-center gap-2.5 sm:gap-3 ml-auto">
+          <div
+            id="headerScoreDisplay"
+            class="font-display text-sm sm:text-base font-extrabold tracking-wide px-3.5 py-1.5 rounded-xl bg-indigo-950/70 border border-purple-300/45 text-white"
+          >
+            MARKAH: 0
+          </div>
+
+          <button
+            id="audioToggleBtn"
+            type="button"
+            aria-pressed="true"
+            class="min-h-[44px] px-3.5 py-1.5 rounded-xl font-tech font-bold text-xs sm:text-sm tracking-wide flex items-center gap-1.5 bg-slate-900/75 hover:bg-slate-800/90 active:scale-95 border border-cyan-300/65 text-cyan-100 transition cursor-pointer"
+          >
+            <span id="audioIcon" aria-hidden="true">🔊</span>
+            <span id="audioLabel">AUDIO: ON</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- =====================================================================
+         KANDUNGAN UTAMA: WATAK EJEN ALI (KIRI ~20-25%) + PANEL SOALAN & 2x2
+         ===================================================================== -->
+    <main class="flex-1 flex flex-col justify-center">
+
+      <!-- HALAMAN PEMBUKAAN -->
+      <section id="startScreen" class="holo-card p-6 sm:p-10 text-center animate-fade-up">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-400/15 border border-cyan-300/50 text-cyan-200 font-tech text-xs sm:text-sm font-bold tracking-widest uppercase mb-4">
+          <span class="w-2.5 h-2.5 rounded-full bg-cyan-300"></span>
+          <span>PUSAT KAWALAN MISI MATA • TAHUN 4</span>
+        </div>
+
+        <p class="font-tech text-sm sm:text-base font-bold tracking-widest text-purple-200 uppercase">
+          KUIZ PENGUKUHAN KATA ADJEKTIF • MISI KATA ADJEKTIF — EJEN ALI
+        </p>
+
+        <h1 class="font-display text-2xl sm:text-4xl md:text-[2.7rem] font-black tracking-wide text-white mt-2 leading-tight">
+          MISI PENGUKUHAN
+        </h1>
+        <h2 class="font-display text-2xl sm:text-4xl md:text-[2.5rem] font-black tracking-wider text-cyan-300 mt-1 leading-tight">
+          KATA ADJEKTIF
+        </h2>
+
+        <p class="max-w-2xl mx-auto text-base sm:text-xl font-semibold text-white mt-5 mb-7">
+          “Uji pengetahuan anda dan selesaikan misi kata adjektif!”
+        </p>
+
+        <button
+          id="startMissionBtn"
+          type="button"
+          class="btn-mission-primary w-full sm:w-auto min-w-[260px] min-h-[60px] px-9 py-4 rounded-2xl font-display text-lg sm:text-xl font-black tracking-wider uppercase cursor-pointer"
+        >
+          MULA MISI
+        </button>
+      </section>
+
+      <!-- PAPARAN UTAMA KUIZ (SUSUNAN KIRI: EJEN ALI ~23% | KANAN: SOALAN + 2x2) -->
+      <section id="quizScreen" class="hidden animate-fade-up">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-stretch">
+
+          <!-- BAHAGIAN KIRI (~25% lebar pada skrin lebar): WATAK EJEN ALI BERSIA-SEDIA -->
+          <aside
+            id="aliCharacterPanel"
+            class="ali-station lg:col-span-3 p-3.5 sm:p-4 flex flex-row lg:flex-col items-center justify-between gap-3"
+          >
+            <!-- Label status MATA di atas watak -->
+            <div class="w-full flex items-center justify-between lg:justify-center gap-2 z-10">
+              <span class="font-tech text-xs font-bold tracking-widest uppercase px-2.5 py-1 rounded-lg bg-cyan-400/15 border border-cyan-300/45 text-cyan-200">
+                EJEN ALI • MATA
+              </span>
+              <span id="aliStatusDot" class="w-2.5 h-2.5 rounded-full bg-cyan-300"></span>
+            </div>
+
+            <!-- Ilustrasi 3D-gaya vektor Ejen Ali (merujuk IMG_7412.jpeg) -->
+            <div class="relative w-28 sm:w-36 lg:w-full max-w-[210px] aspect-[3/4] flex items-center justify-center my-auto ali-character-float">
+              <!-- Cahaya kejayaan di sekeliling Ali apabila jawapan betul -->
+              <div
+                id="aliSuccessAura"
+                class="ali-aura-ring absolute inset-1 rounded-3xl pointer-events-none"
+                style="background: radial-gradient(circle, rgba(52,211,153,0.45) 0%, rgba(34,211,238,0.34) 48%, rgba(168,85,247,0.28) 75%, transparent 100%); filter: blur(8px);"
+              ></div>
+
+              <svg
+                class="relative z-10 w-full h-full drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]"
+                viewBox="0 0 220 290"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                role="img"
+                aria-label="Watak Ejen Ali bersedia menjalankan misi"
+              >
+                <defs>
+                  <linearGradient id="aliSuitGrad" x1="55" y1="145" x2="165" y2="275" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#c82838" />
+                    <stop offset="55%" stop-color="#8d1626" />
+                    <stop offset="100%" stop-color="#28224c" />
+                  </linearGradient>
+                  <linearGradient id="aliDarkArmor" x1="40" y1="150" x2="180" y2="275" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#233463" />
+                    <stop offset="100%" stop-color="#141d3d" />
+                  </linearGradient>
+                  <linearGradient id="aliVisorGrad" x1="65" y1="68" x2="155" y2="102" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.72" />
+                    <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.58" />
+                    <stop offset="100%" stop-color="#818cf8" stop-opacity="0.68" />
+                  </linearGradient>
+                  <linearGradient id="aliHairGrad" x1="65" y1="15" x2="155" y2="85" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#3a324d" />
+                    <stop offset="100%" stop-color="#191629" />
+                  </linearGradient>
+                  <linearGradient id="aliSkinGrad" x1="78" y1="55" x2="142" y2="122" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#ffd2b5" />
+                    <stop offset="100%" stop-color="#e59e78" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Pelantar hologram kecil di bawah kaki Ali -->
+                <ellipse cx="110" cy="276" rx="64" ry="9" fill="rgba(34, 211, 238, 0.24)" />
+                <ellipse cx="110" cy="276" rx="44" ry="5" stroke="#22d3ee" stroke-width="1.5" stroke-opacity="0.8" />
+
+                <!-- Kaki berdiri tegap & bersedia -->
+                <rect x="82" y="220" width="22" height="54" rx="8" fill="url(#aliDarkArmor)" stroke="#38bdf8" stroke-width="1.2" />
+                <rect x="116" y="220" width="22" height="54" rx="8" fill="url(#aliDarkArmor)" stroke="#38bdf8" stroke-width="1.2" />
+                <path d="M78 268h30v8H76c0-4.4 0.9-8 2-8z" fill="#1e293b" stroke="#22d3ee" stroke-width="1.2" />
+                <path d="M112 268h30c1.1 0 2 3.6 2 8h-32v-8z" fill="#1e293b" stroke="#22d3ee" stroke-width="1.2" />
+
+                <!-- Badan & sut misi merah-gelap dengan aksen biru & kuning -->
+                <path
+                  d="M66 144C66 134 84 128 110 128C136 128 154 134 154 144L146 226H74L66 144Z"
+                  fill="url(#aliSuitGrad)"
+                  stroke="#f87171"
+                  stroke-width="1.2"
+                />
+                <!-- Panel dada gelap & garisan kuning misi -->
+                <path d="M88 134L110 156L132 134L124 198H96L88 134Z" fill="#1b2244" />
+                <rect x="108" y="162" width="4" height="22" rx="2" fill="#facc15" />
+                <!-- Aksen biru neon pada pinggang/dada -->
+                <path d="M78 198H142L139 212H81L78 198Z" fill="#1e3a8a" stroke="#38bdf8" stroke-width="1.2" />
+                <circle cx="110" cy="205" r="4" fill="#22d3ee" />
+
+                <!-- Pelindung bahu biru-gelap -->
+                <path d="M52 146C54 132 70 128 84 135L78 160L54 156L52 146Z" fill="url(#aliDarkArmor)" stroke="#38bdf8" stroke-width="1.4" />
+                <path d="M168 146C166 132 150 128 136 135L142 160L166 156L168 146Z" fill="url(#aliDarkArmor)" stroke="#38bdf8" stroke-width="1.4" />
+
+                <!-- Lengan kiri (bersedia di sisi) -->
+                <path d="M56 155L47 204L63 207L72 159L56 155Z" fill="url(#aliDarkArmor)" stroke="#38bdf8" stroke-width="1.2" />
+                <rect x="46" y="202" width="18" height="16" rx="6" fill="#1e293b" stroke="#22d3ee" stroke-width="1.3" />
+
+                <!-- Lengan kanan terangkat fokus ke arah visor/komunikasi MATA -->
+                <path d="M164 155L176 124L162 118L150 151L164 155Z" fill="url(#aliDarkArmor)" stroke="#38bdf8" stroke-width="1.2" />
+                <rect x="158" y="106" width="17" height="16" rx="6" fill="#1e293b" stroke="#22d3ee" stroke-width="1.3" />
+                <!-- Jari telunjuk fokus -->
+                <rect x="163" y="92" width="6" height="16" rx="3" fill="url(#aliSkinGrad)" />
+
+                <!-- Leher & Kepala -->
+                <rect x="98" y="114" width="24" height="18" rx="7" fill="url(#aliSkinGrad)" />
+                <ellipse cx="110" cy="82" rx="34" ry="39" fill="url(#aliSkinGrad)" />
+
+                <!-- Mata & ekspresi fokus yakin -->
+                <ellipse cx="95" cy="84" rx="7.5" ry="8.5" fill="#17172b" />
+                <circle cx="97" cy="81" r="2.8" fill="#ffffff" />
+                <ellipse cx="125" cy="84" rx="7.5" ry="8.5" fill="#17172b" />
+                <circle cx="127" cy="81" r="2.8" fill="#ffffff" />
+                <!-- Kening fokus -->
+                <path d="M84 72L103 76" stroke="#261c2c" stroke-width="3" stroke-linecap="round" />
+                <path d="M136 72L117 76" stroke="#261c2c" stroke-width="3" stroke-linecap="round" />
+                <!-- Mulut tenang & yakin -->
+                <path d="M102 103C106 105.5 114 105.5 118 103" stroke="#7c3f2c" stroke-width="2.4" stroke-linecap="round" />
+
+                <!-- Visor biru neon MATA -->
+                <path
+                  d="M72 75C72 72 86 71 110 71C134 71 148 72 148 75L145 92C145 95 130 96 110 96C90 96 75 95 75 92L72 75Z"
+                  fill="url(#aliVisorGrad)"
+                  stroke="#67e8f9"
+                  stroke-width="2"
+                />
+                <path d="M80 77L98 77" stroke="#e0f2fe" stroke-width="2" stroke-linecap="round" stroke-opacity="0.85" />
+
+                <!-- Rambut gelap terangkat bergaya Ejen Ali -->
+                <path
+                  d="M73 74C68 54 76 31 99 22C105 19 109 12 114 14C116 19 114 24 120 23C132 21 146 29 149 46C151 57 148 67 147 74C140 60 128 54 110 54C92 54 80 60 73 74Z"
+                  fill="url(#aliHairGrad)"
+                  stroke="#4c4469"
+                  stroke-width="1.2"
+                />
+                <path d="M108 22C122 18 138 25 144 41" stroke="#a855f7" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.55" />
+              </svg>
+            </div>
+
+            <!-- Kapsul info ringkas di bawah Ali -->
+            <div class="w-full rounded-xl bg-slate-950/55 border border-cyan-300/35 px-3 py-2 text-center z-10">
+              <p id="aliMissionNote" class="font-tech text-xs sm:text-sm font-bold text-cyan-100 leading-snug">
+                Sedia menerima arahan misi.
+              </p>
+            </div>
+          </aside>
+
+          <!-- BAHAGIAN TENGAH & KANAN (~75-77% lebar pada skrin lebar): PANEL SOALAN + KAD JAWAPAN 2x2 -->
+          <div class="lg:col-span-9 flex flex-col gap-4">
+
+            <!-- Panel hologram besar memaparkan nombor soalan & teks soalan -->
+            <div id="questionHoloPanel" class="holo-card p-5 sm:p-7">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span
+                  id="panelQuestionNumber"
+                  class="font-display text-sm sm:text-base font-extrabold tracking-wider text-cyan-300 uppercase"
+                >
+                  SOALAN 1 / 10
+                </span>
+                <span
+                  id="panelTopicLabel"
+                  class="font-tech text-xs sm:text-sm font-bold px-3 py-1 rounded-full bg-purple-500/20 border border-purple-300/45 text-purple-100"
+                >
+                  1. Maksud Kata Adjektif
+                </span>
+              </div>
+
+              <h2
+                id="questionText"
+                class="text-xl sm:text-2xl md:text-[1.75rem] font-extrabold text-white leading-snug"
+              >
+                Apakah maksud kata adjektif?
+              </h2>
+            </div>
+
+            <!-- 4 Kad jawapan dalam susunan grid 2x2 (A | B di atas, C | D di bawah) -->
+            <div id="optionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4"></div>
+
+            <!-- Panel maklum balas & butang SOALAN SETERUSNYA -->
+            <div id="feedbackPanel" class="hidden holo-card p-4 sm:p-5">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div class="flex items-start sm:items-center gap-3.5">
+                  <div
+                    id="feedbackIconBadge"
+                    class="w-11 h-11 rounded-2xl flex items-center justify-center font-display font-black text-lg shrink-0"
+                  >
+                    ✓
+                  </div>
+                  <div>
+                    <p
+                      id="feedbackMainText"
+                      class="font-display text-base sm:text-xl font-extrabold tracking-wide"
+                    ></p>
+                    <p
+                      id="feedbackHelperText"
+                      class="text-xs sm:text-sm text-slate-100 mt-0.5"
+                    ></p>
+                  </div>
+                </div>
+
+                <button
+                  id="nextQuestionBtn"
+                  type="button"
+                  class="hidden btn-mission-primary w-full sm:w-auto min-h-[54px] px-6 py-3.5 rounded-2xl font-display text-sm sm:text-base font-black tracking-wider uppercase shrink-0 cursor-pointer"
+                >
+                  SOALAN SETERUSNYA
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- HALAMAN KEPUTUSAN -->
+      <section id="resultScreen" class="hidden holo-card p-6 sm:p-10 text-center animate-fade-up">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-400/15 border border-emerald-300/50 text-emerald-200 font-tech text-xs sm:text-sm font-bold tracking-widest uppercase mb-4">
+          <span>LAPORAN PUSAT KAWALAN MATA</span>
+        </div>
+
+        <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-black text-cyan-300 tracking-wide">
+          MISI SELESAI!
+        </h1>
+
+        <div class="max-w-xl mx-auto rounded-2xl bg-slate-950/55 border border-cyan-300/40 p-6 sm:p-8 my-6">
+          <p class="font-tech text-sm sm:text-base font-bold tracking-widest text-cyan-200 uppercase mb-2">
+            MARKAH ANDA
+          </p>
+          <p
+            id="finalScoreValue"
+            class="font-display text-4xl sm:text-6xl font-black text-white tracking-wider my-2"
+          >
+            0 / 100
+          </p>
+          <p
+            id="resultTierMessage"
+            class="text-base sm:text-xl font-bold text-amber-300 mt-4 leading-relaxed"
+          ></p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <button
+            id="replayMissionBtn"
+            type="button"
+            class="btn-mission-primary w-full sm:w-auto min-w-[210px] min-h-[56px] px-7 py-3.5 rounded-2xl font-display text-base sm:text-lg font-black tracking-wider uppercase cursor-pointer"
+          >
+            MAIN SEMULA
+          </button>
+
+          <button
+            id="endMissionBtn"
+            type="button"
+            class="w-full sm:w-auto min-w-[210px] min-h-[56px] px-7 py-3.5 rounded-2xl font-display text-base sm:text-lg font-extrabold tracking-wider uppercase bg-slate-950/75 hover:bg-slate-900 border-2 border-rose-400/75 text-rose-200 hover:text-white active:scale-95 transition cursor-pointer"
+          >
+            TAMAT MISI
+          </button>
+        </div>
+      </section>
+
+      <!-- PAPARAN TAMAT MISI -->
+      <section id="endedScreen" class="hidden holo-card p-6 sm:p-10 text-center animate-fade-up">
+        <h2 class="font-display text-2xl sm:text-4xl font-black text-white tracking-wide">
+          MISI DITAMATKAN
+        </h2>
+        <p class="font-tech text-base sm:text-lg text-cyan-300 mt-2">
+          MISI KATA ADJEKTIF — EJEN ALI
+        </p>
+        <p class="text-sm sm:text-base text-slate-100 max-w-lg mx-auto mt-4 mb-7">
+          Terima kasih kerana melengkapkan misi Bahasa Melayu Tahun 4. Tekan MAIN SEMULA untuk memulakan semula dari Soalan 1.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <button
+            id="endedReplayBtn"
+            type="button"
+            class="btn-mission-primary w-full sm:w-auto min-w-[210px] min-h-[56px] px-7 py-3.5 rounded-2xl font-display text-base sm:text-lg font-black tracking-wider uppercase cursor-pointer"
+          >
+            MAIN SEMULA
+          </button>
+
+          <button
+            id="backHomeBtn"
+            type="button"
+            class="w-full sm:w-auto min-w-[210px] min-h-[56px] px-7 py-3.5 rounded-2xl font-display text-base sm:text-lg font-extrabold tracking-wider uppercase bg-slate-950/75 hover:bg-slate-900 border-2 border-cyan-300/60 text-cyan-200 active:scale-95 transition cursor-pointer"
+          >
+            HALAMAN PEMBUKAAN
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- =====================================================================
+         BAHAGIAN BAWAH ANTARAMUKA: PROGRESS BAR INTERAKTIF
+         ===================================================================== -->
+    <footer class="holo-card px-4 py-3 sm:px-6 sm:py-3.5">
+      <div class="flex items-center justify-between text-xs sm:text-sm font-bold mb-2">
+        <span class="font-tech tracking-wider uppercase text-cyan-200">
+          KEMAJUAN MISI (<span id="bottomQuestionLabel">SOALAN 1 / 10</span>)
+        </span>
+        <span id="bottomProgressText" class="font-display text-cyan-300">10%</span>
+      </div>
+      <div
+        class="mata-progress-track"
+        role="progressbar"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="10"
+        id="progressBarTrack"
+      >
+        <div id="progressBarFill" class="mata-progress-fill" style="width: 10%;"></div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- =======================================================================
+       LOGIK KUIZ, MARKAH, PROGRESS BAR & AUDIO BAHASA MELAYU (ms-MY)
+       ======================================================================= -->
+  <script>
+    (function () {
+      "use strict";
+
+      // Tepat 10 soalan asal yang ditetapkan (tidak diubah)
+      const QUESTIONS = [
+        {
+          number: 1,
+          topic: "1. Maksud Kata Adjektif",
+          question: "Apakah maksud kata adjektif?",
+          options: {
+            A: "Kata yang menunjukkan nama orang",
+            B: "Kata yang menghubungkan ayat",
+            C: "Kata yang menunjukkan perbuatan",
+            D: "Kata yang menerangkan sifat atau keadaan sesuatu"
+          },
+          answer: "D"
+        },
+        {
+          number: 2,
+          topic: "2. Kata Adjektif Warna",
+          question: "Antara perkataan berikut, yang manakah kata adjektif warna?",
+          options: {
+            A: "Merah",
+            B: "Berlari",
+            C: "Rumah",
+            D: "Membaca"
+          },
+          answer: "A"
+        },
+        {
+          number: 3,
+          topic: "3. Kata Adjektif Ukuran",
+          question: "Pilih kata adjektif ukuran yang tepat.",
+          options: {
+            A: "Tinggi",
+            B: "Merah",
+            C: "Sedih",
+            D: "Harum"
+          },
+          answer: "A"
+        },
+        {
+          number: 4,
+          topic: "4. Kata Adjektif Bentuk",
+          question: "“Bola itu berbentuk bulat.” Apakah kata adjektif dalam ayat tersebut?",
+          options: {
+            A: "Bola",
+            B: "Itu",
+            C: "Berbentuk",
+            D: "Bulat"
+          },
+          answer: "D"
+        },
+        {
+          number: 5,
+          topic: "5. Kata Adjektif Perasaan",
+          question: "Antara berikut, yang manakah menunjukkan perasaan?",
+          options: {
+            A: "Gembira",
+            B: "Panjang",
+            C: "Biru",
+            D: "Kasar"
+          },
+          answer: "A"
+        },
+        {
+          number: 6,
+          topic: "6. Kata Adjektif Pancaindera",
+          question: "“Sup itu sangat lazat.” Apakah jenis kata adjektif bagi perkataan “lazat”?",
+          options: {
+            A: "Warna",
+            B: "Pancaindera",
+            C: "Ukuran",
+            D: "Jarak"
+          },
+          answer: "B"
+        },
+        {
+          number: 7,
+          topic: "7. Kata Adjektif Jarak",
+          question: "Pilih ayat yang mengandungi kata adjektif jarak.",
+          options: {
+            A: "Rumah itu besar.",
+            B: "Jalan itu jauh.",
+            C: "Baju itu merah.",
+            D: "Adik berasa sedih."
+          },
+          answer: "B"
+        },
+        {
+          number: 8,
+          topic: "8. Kata Adjektif Cara",
+          question: "“Ali berjalan perlahan.” Apakah kata adjektif yang terdapat dalam ayat tersebut?",
+          options: {
+            A: "Ali",
+            B: "Berjalan",
+            C: "Perlahan",
+            D: "Dalam"
+          },
+          answer: "C"
+        },
+        {
+          number: 9,
+          topic: "9. Mengenal Pasti Kata Adjektif dalam Ayat",
+          question: "“Bunga itu sangat harum.” Apakah kata adjektif dalam ayat tersebut?",
+          options: {
+            A: "Bunga",
+            B: "Itu",
+            C: "Sangat",
+            D: "Harum"
+          },
+          answer: "D"
+        },
+        {
+          number: 10,
+          topic: "10. Mengelaskan Kata Adjektif",
+          question: "Pilih pasangan kata adjektif yang betul.",
+          options: {
+            A: "Merah – warna",
+            B: "Berlari – ukuran",
+            C: "Sekolah – perasaan",
+            D: "Membaca – bentuk"
+          },
+          answer: "A"
+        }
+      ];
+
+      const POINTS_PER_QUESTION = 10;
+
+      // Keadaan permainan
+      let currentIndex = 0;
+      let score = 0;
+      let questionScored = false;
+      let questionSolved = false;
+      let audioEnabled = true;
+      let lastSpeechKey = "";
+      let lastSpeechTime = 0;
+
+      // Rujukan DOM
+      const startScreen = document.getElementById("startScreen");
+      const quizScreen = document.getElementById("quizScreen");
+      const resultScreen = document.getElementById("resultScreen");
+      const endedScreen = document.getElementById("endedScreen");
+
+      const audioToggleBtn = document.getElementById("audioToggleBtn");
+      const audioIcon = document.getElementById("audioIcon");
+      const audioLabel = document.getElementById("audioLabel");
+
+      const headerQuestionCounter = document.getElementById("headerQuestionCounter");
+      const headerScoreDisplay = document.getElementById("headerScoreDisplay");
+
+      const startMissionBtn = document.getElementById("startMissionBtn");
+      const aliCharacterPanel = document.getElementById("aliCharacterPanel");
+      const aliStatusDot = document.getElementById("aliStatusDot");
+      const aliMissionNote = document.getElementById("aliMissionNote");
+
+      const questionHoloPanel = document.getElementById("questionHoloPanel");
+      const panelQuestionNumber = document.getElementById("panelQuestionNumber");
+      const panelTopicLabel = document.getElementById("panelTopicLabel");
+      const questionText = document.getElementById("questionText");
+      const optionsGrid = document.getElementById("optionsGrid");
+
+      const feedbackPanel = document.getElementById("feedbackPanel");
+      const feedbackIconBadge = document.getElementById("feedbackIconBadge");
+      const feedbackMainText = document.getElementById("feedbackMainText");
+      const feedbackHelperText = document.getElementById("feedbackHelperText");
+      const nextQuestionBtn = document.getElementById("nextQuestionBtn");
+
+      const progressBarTrack = document.getElementById("progressBarTrack");
+      const progressBarFill = document.getElementById("progressBarFill");
+      const bottomQuestionLabel = document.getElementById("bottomQuestionLabel");
+      const bottomProgressText = document.getElementById("bottomProgressText");
+
+      const finalScoreValue = document.getElementById("finalScoreValue");
+      const resultTierMessage = document.getElementById("resultTierMessage");
+      const replayMissionBtn = document.getElementById("replayMissionBtn");
+      const endMissionBtn = document.getElementById("endMissionBtn");
+      const endedReplayBtn = document.getElementById("endedReplayBtn");
+      const backHomeBtn = document.getElementById("backHomeBtn");
+
+      /* =====================================================================
+         SISTEM AUDIO BAHASA MELAYU (speechSynthesis — ms-MY)
+         ===================================================================== */
+
+      function pickMalayVoice() {
+        try {
+          if (!("speechSynthesis" in window) || typeof window.speechSynthesis.getVoices !== "function") {
+            return null;
+          }
+          const voices = window.speechSynthesis.getVoices() || [];
+          return (
+            voices.find((v) => v.lang && v.lang.toLowerCase() === "ms-my") ||
+            voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("ms")) ||
+            voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("id")) ||
+            null
+          );
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function speakMalay(phrase, cooldownMs) {
+        if (!audioEnabled) return;
+
+        const now = Date.now();
+        const key = `${currentIndex}:${phrase}`;
+        if (key === lastSpeechKey && now - lastSpeechTime < (cooldownMs || 950)) {
+          return;
+        }
+        lastSpeechKey = key;
+        lastSpeechTime = now;
+
+        try {
+          if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
+            return;
+          }
+          window.speechSynthesis.cancel();
+
+          const utterance = new SpeechSynthesisUtterance(phrase);
+          utterance.lang = "ms-MY";
+          utterance.rate = 0.9;
+          utterance.pitch = 1.0;
+          utterance.volume = 1.0;
+
+          const voice = pickMalayVoice();
+          if (voice) {
+            utterance.voice = voice;
+          }
+
+          window.speechSynthesis.speak(utterance);
+        } catch (e) {
+          // Abaikan ralat pelayar tanpa mengganggu UI
+        }
+      }
+
+      function speakCorrect() {
+        speakMalay("Anda betul, tahniah!", 1000);
+      }
+
+      function speakWrong() {
+        speakMalay("Anda salah, cari jawapan yang betul.", 1000);
+      }
+
+      function speakMissionComplete() {
+        speakMalay("Misi selesai! Tahniah kerana telah menamatkan kuiz.", 1200);
+      }
+
+      function renderAudioToggle() {
+        if (audioEnabled) {
+          audioIcon.textContent = "🔊";
+          audioLabel.textContent = "AUDIO: ON";
+          audioToggleBtn.setAttribute("aria-pressed", "true");
+        } else {
+          audioIcon.textContent = "🔇";
+          audioLabel.textContent = "AUDIO: OFF";
+          audioToggleBtn.setAttribute("aria-pressed", "false");
+        }
+      }
+
+      function toggleAudio() {
+        audioEnabled = !audioEnabled;
+        if (!audioEnabled) {
+          try {
+            if ("speechSynthesis" in window) {
+              window.speechSynthesis.cancel();
+            }
+          } catch (e) {
+            // Abaikan
+          }
+        }
+        renderAudioToggle();
+      }
+
+      /* =====================================================================
+         PENGURUSAN SKRIN, WATAK ALI, PROGRESS BAR & MARKAH
+         ===================================================================== */
+
+      function showScreen(screenId) {
+        [startScreen, quizScreen, resultScreen, endedScreen].forEach((el) => {
+          if (el) el.classList.add("hidden");
+        });
+        const active = document.getElementById(screenId);
+        if (active) active.classList.remove("hidden");
+      }
+
+      function resetAliVisualState() {
+        aliCharacterPanel.classList.remove("ali-success-aura", "ali-wrong-aura");
+        questionHoloPanel.classList.remove("state-correct", "state-wrong");
+        aliStatusDot.className = "w-2.5 h-2.5 rounded-full bg-cyan-300";
+        aliMissionNote.textContent = "Sedia menerima arahan misi.";
+        aliMissionNote.className = "font-tech text-xs sm:text-sm font-bold text-cyan-100 leading-snug";
+      }
+
+      function updateScoreAndProgress() {
+        const qNum = currentIndex + 1;
+        const pct = qNum * 10;
+
+        headerQuestionCounter.textContent = `SOALAN ${qNum} / ${QUESTIONS.length}`;
+        headerScoreDisplay.textContent = `MARKAH: ${score}`;
+
+        bottomQuestionLabel.textContent = `SOALAN ${qNum} / ${QUESTIONS.length}`;
+        bottomProgressText.textContent = `${pct}%`;
+        progressBarFill.style.width = `${pct}%`;
+        progressBarTrack.setAttribute("aria-valuenow", String(pct));
+      }
+
+      function renderQuestion() {
+        const q = QUESTIONS[currentIndex];
+        questionScored = false;
+        questionSolved = false;
+        lastSpeechKey = "";
+
+        resetAliVisualState();
+        updateScoreAndProgress();
+
+        panelQuestionNumber.textContent = `SOALAN ${q.number} / ${QUESTIONS.length}`;
+        panelTopicLabel.textContent = q.topic;
+        questionText.textContent = q.question;
+
+        feedbackPanel.classList.add("hidden");
+        nextQuestionBtn.classList.add("hidden");
+
+        optionsGrid.innerHTML = "";
+        ["A", "B", "C", "D"].forEach((letter) => {
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "holo-option";
+          card.dataset.letter = letter;
+          card.setAttribute("aria-label", `Pilihan ${letter}: ${q.options[letter]}`);
+
+          const letterBadge = document.createElement("span");
+          letterBadge.className = "holo-letter";
+          letterBadge.textContent = letter;
+
+          const textSpan = document.createElement("span");
+          textSpan.className = "text-base sm:text-lg font-bold text-white leading-snug";
+          textSpan.textContent = q.options[letter];
+
+          card.appendChild(letterBadge);
+          card.appendChild(textSpan);
+
+          card.addEventListener("click", function () {
+            handleOptionClick(letter, card);
+          });
+
+          optionsGrid.appendChild(card);
+        });
+      }
+
+      function handleOptionClick(letter, clickedCard) {
+        const q = QUESTIONS[currentIndex];
+        if (!q) return;
+
+        feedbackPanel.classList.remove("hidden");
+
+        if (letter === q.answer) {
+          // JAWAPAN BETUL
+          clickedCard.classList.remove("is-wrong");
+          clickedCard.classList.add("is-correct");
+
+          if (!questionScored) {
+            score += POINTS_PER_QUESTION;
+            questionScored = true;
+            updateScoreAndProgress();
+          }
+          questionSolved = true;
+
+          // Kunci semua pilihan agar markah tidak bertambah berganda
+          const allCards = optionsGrid.querySelectorAll(".holo-option");
+          allCards.forEach((btn) => {
+            btn.disabled = true;
+          });
+
+          // Cahaya kejayaan di sekeliling Ali & panel berjaya
+          aliCharacterPanel.classList.remove("ali-wrong-aura");
+          aliCharacterPanel.classList.add("ali-success-aura");
+          questionHoloPanel.classList.remove("state-wrong");
+          questionHoloPanel.classList.add("state-correct");
+          aliStatusDot.className = "w-2.5 h-2.5 rounded-full bg-emerald-300";
+          aliMissionNote.textContent = "Misi bahagian ini berjaya!";
+          aliMissionNote.className = "font-tech text-xs sm:text-sm font-bold text-emerald-200 leading-snug";
+
+          feedbackIconBadge.textContent = "✓";
+          feedbackIconBadge.className =
+            "w-11 h-11 rounded-2xl flex items-center justify-center font-display font-black text-lg shrink-0 bg-emerald-400 text-slate-950";
+
+          feedbackMainText.textContent = "ANDA BETUL, TAHNIAH!";
+          feedbackMainText.className =
+            "font-display text-base sm:text-xl font-extrabold tracking-wide text-emerald-300";
+          feedbackHelperText.textContent =
+            "Markah +10 direkodkan. Tekan SOALAN SETERUSNYA untuk meneruskan misi.";
+
+          nextQuestionBtn.classList.remove("hidden");
+          speakCorrect();
+        } else {
+          // JAWAPAN SALAH: tidak tambah markah, murid boleh pilih jawapan lain
+          clickedCard.classList.remove("is-wrong");
+          void clickedCard.offsetWidth;
+          clickedCard.classList.add("is-wrong");
+
+          // Kesan amaran merah ringkas di sekeliling Ali & panel
+          aliCharacterPanel.classList.remove("ali-success-aura", "ali-wrong-aura");
+          void aliCharacterPanel.offsetWidth;
+          aliCharacterPanel.classList.add("ali-wrong-aura");
+
+          questionHoloPanel.classList.remove("state-correct", "state-wrong");
+          void questionHoloPanel.offsetWidth;
+          questionHoloPanel.classList.add("state-wrong");
+
+          aliStatusDot.className = "w-2.5 h-2.5 rounded-full bg-rose-400";
+          aliMissionNote.textContent = "Isyarat amaran: Cuba pilihan lain.";
+          aliMissionNote.className = "font-tech text-xs sm:text-sm font-bold text-rose-200 leading-snug";
+
+          feedbackIconBadge.textContent = "!";
+          feedbackIconBadge.className =
+            "w-11 h-11 rounded-2xl flex items-center justify-center font-display font-black text-lg shrink-0 bg-rose-500 text-white";
+
+          feedbackMainText.textContent = "ANDA SALAH, CARI JAWAPAN YANG BETUL.";
+          feedbackMainText.className =
+            "font-display text-base sm:text-xl font-extrabold tracking-wide text-rose-300";
+          feedbackHelperText.textContent =
+            "Tiada markah ditambah. Pilih jawapan lain untuk meneruskan.";
+
+          nextQuestionBtn.classList.add("hidden");
+          speakWrong();
+        }
+      }
+
+      function goToNextQuestion() {
+        if (!questionSolved) return;
+
+        if (currentIndex < QUESTIONS.length - 1) {
+          currentIndex += 1;
+          renderQuestion();
+        } else {
+          showResultScreen();
+        }
+      }
+
+      function showResultScreen() {
+        showScreen("resultScreen");
+        finalScoreValue.textContent = `${score} / 100`;
+
+        let message = "";
+        if (score >= 90) {
+          message = "Cemerlang! Anda sangat menguasai kata adjektif.";
+        } else if (score >= 70) {
+          message = "Tahniah! Penguasaan anda sangat baik.";
+        } else if (score >= 50) {
+          message = "Bagus! Teruskan latihan untuk meningkatkan penguasaan.";
+        } else {
+          message = "Jangan berputus asa! Cuba ulangi misi dan kukuhkan pengetahuan anda.";
+        }
+        resultTierMessage.textContent = message;
+
+        speakMissionComplete();
+      }
+
+      function startMission() {
+        currentIndex = 0;
+        score = 0;
+        questionScored = false;
+        questionSolved = false;
+        lastSpeechKey = "";
+
+        try {
+          if ("speechSynthesis" in window) {
+            window.speechSynthesis.cancel();
+          }
+        } catch (e) {
+          // Abaikan
+        }
+
+        showScreen("quizScreen");
+        renderQuestion();
+      }
+
+      function endMission() {
+        try {
+          if ("speechSynthesis" in window) {
+            window.speechSynthesis.cancel();
+          }
+        } catch (e) {
+          // Abaikan
+        }
+        showScreen("endedScreen");
+      }
+
+      function backToHome() {
+        currentIndex = 0;
+        score = 0;
+        questionScored = false;
+        questionSolved = false;
+        lastSpeechKey = "";
+        updateScoreAndProgress();
+        showScreen("startScreen");
+      }
+
+      // Sambung semua kawalan butang
+      audioToggleBtn.addEventListener("click", toggleAudio);
+      startMissionBtn.addEventListener("click", startMission);
+      nextQuestionBtn.addEventListener("click", goToNextQuestion);
+      replayMissionBtn.addEventListener("click", startMission);
+      endMissionBtn.addEventListener("click", endMission);
+      endedReplayBtn.addEventListener("click", startMission);
+      backHomeBtn.addEventListener("click", backToHome);
+
+      if ("speechSynthesis" in window && typeof window.speechSynthesis.addEventListener === "function") {
+        try {
+          window.speechSynthesis.addEventListener("voiceschanged", pickMalayVoice);
+        } catch (e) {
+          // Abaikan
+        }
+      }
+
+      // Keadaan awal
+      renderAudioToggle();
+      updateScoreAndProgress();
+      showScreen("startScreen");
+    })();
+  </script>
+</body>
+</html>

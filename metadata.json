@@ -1,0 +1,10 @@
+{
+  "name": "Misi Kata Adjektif: Dunia Ejen Ali",
+  "description": "Platform pembelajaran digital interaktif Bahasa Melayu: Muhammad Nazri-Dunia Kata Adjektif.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
